@@ -1,158 +1,163 @@
 
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flow AI Audio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhakti AI Music Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10101b;color:white;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:18px 0}
-.logo{font-size:30px;font-weight:bold;color:#bd8cff}
-p{color:#bcbccc;line-height:1.5}
-.card{background:#1e1e30;padding:18px;border-radius:16px;margin:16px 0}
-h2{font-size:19px;margin-top:0}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#11111d;border:1px solid #45455d;border-radius:10px;color:white}
-textarea{min-height:90px}
-button{background:#a66bff;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;margin:5px;cursor:pointer}
-button.secondary{background:#34344b}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:#33334a;border:1px solid #555570;border-radius:20px;padding:9px 12px;cursor:pointer}
-.chip.active{background:#7d43c5;border-color:#bd8cff}
-.full{width:100%;margin:8px 0}
-#status{color:#c99cff}
-footer{text-align:center;color:#888;padding:20px}
+body{margin:0;background:#100d19;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:linear-gradient(120deg,#501b70,#b65c25)}
+header h1{color:#ffe09a;font-size:25px}
+main{max-width:700px;margin:auto;padding:14px}
+.card{background:#211b30;padding:17px;border-radius:15px;margin:14px 0;border:1px solid #493951}
+h2{color:#ffd28a;font-size:19px}
+label{display:block;margin:13px 0 7px}
+input,textarea,select{width:100%;padding:12px;border-radius:9px;background:#171321;color:white;border:1px solid #665477}
+textarea{min-height:100px}
+button{padding:13px;border:0;border-radius:9px;background:#d99a42;color:#190e08;font-weight:bold;margin-top:10px}
+.full{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#30263e;padding:10px;border-radius:9px}
+.item label{margin:0;font-size:14px}
+.item input{width:auto}
+audio{width:100%;margin-top:12px}
+small{color:#c7b8d2}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🎵 FLOW AI AUDIO</div>
-<p>Your AI Music Creation Studio</p>
+<h1>🙏 BHAKTI AI MUSIC STUDIO</h1>
+<p>AI Bhajan • Indian Folk • Devotional Orchestra</p>
 </header>
-
+<main>
 <div class="card">
-<h2>🎤 Create Your Music</h2>
-<p>Choose how you want to create your song.</p>
-<select id="mode">
-<option>Use My Own Voice</option>
-<option>AI Male Singing</option>
-<option>AI Female Singing</option>
-</select>
-<textarea id="lyrics" placeholder="Write your song lyrics here..."></textarea>
-</div>
-
-<div class="card">
-<h2>🎧 Upload Your Voice</h2>
-<input type="file" id="audioFile" accept="audio/*">
-<button class="full" onclick="startRecording()">🎙 Start Recording</button>
-<button class="secondary full" onclick="stopRecording()">Stop Recording</button>
-<p id="recordStatus">Recording not started</p>
-<audio id="preview" controls style="width:100%;display:none"></audio>
-</div>
-
-<div class="card">
-<h2>🎼 Music Style</h2>
+<h2>🎵 New Bhajan Project</h2>
+<label>Bhajan Name</label>
+<input id="name" placeholder="Enter Bhajan Name">
+<label>Bhajan Lyrics</label>
+<textarea id="lyrics" placeholder="यहाँ अपने भजन के शब्द लिखें"></textarea>
+<label>Music Style</label>
 <select id="style">
-<option>Garba</option>
-<option>Gujarati Folk</option>
-<option>Devotional</option>
-<option>Indian Traditional</option>
-<option>Folk Fusion</option>
-<option>Cinematic</option>
+<option>Gujarati Traditional Folk</option>
+<option>Rajasthani Folk</option>
+<option>Powerful Devotional Orchestra</option>
+<option>Gujarati Garba</option>
+<option>Grand Temple Celebration</option>
+<option>Peaceful Bhajan</option>
+<option>Cinematic Bhakti Music</option>
 </select>
 </div>
 
 <div class="card">
-<h2>🥁 Select Instruments</h2>
-<div class="chips" id="instruments">
-<span class="chip active">Dhol</span>
-<span class="chip">Dholak</span>
-<span class="chip">Tabla</span>
-<span class="chip">Nagada</span>
-<span class="chip">Manjira</span>
-<span class="chip">Sitar</span>
-<span class="chip">Flute</span>
-<span class="chip">Piano</span>
-<span class="chip">Harmonium</span>
-<span class="chip">Shehnai</span>
-<span class="chip">Guitar</span>
-<span class="chip">Shankhnaad</span>
-</div>
-</div>
-
-<div class="card">
-<h2>🎚 Music Settings</h2>
-<label>Tempo / BPM</label>
-<input type="range" id="tempo" min="60" max="180" value="120">
-<p id="tempoValue">120 BPM</p>
-<label>Music Energy</label>
-<select id="energy">
-<option>Powerful</option>
-<option>Melodious</option>
-<option>Traditional</option>
-<option>Peaceful</option>
+<h2>🎤 Voice Studio</h2>
+<label>Voice Mode</label>
+<select id="voice">
+<option>My Original Voice</option>
+<option>AI Male Singing Voice</option>
+<option>AI Female Singing Voice</option>
+<option>Male + Female Duet</option>
+<option>Devotional Chorus</option>
 </select>
+<label>Upload Your Audio</label>
+<input type="file" id="upload" accept="audio/*">
+<button class="full" id="record">🎙 Start Recording</button>
+<p id="status"><small>अपनी आवाज रिकॉर्ड करें या अपलोड करें।</small></p>
+<audio id="audio" controls></audio>
 </div>
 
 <div class="card">
-<h2>✨ AI Music Generator</h2>
-<p>AI should match your voice melody, pitch, scale and rhythm with the instruments for a natural combined sound.</p>
-<button class="full" onclick="generate()">✨ Generate My Music</button>
-<p id="status">Ready to create your song.</p>
+<h2>🎹 Music Instruments</h2>
+<div class="grid" id="instruments"></div>
+<label>Music Volume</label>
+<input id="music" type="range" min="0" max="100" value="25">
+<label>Voice Volume</label>
+<input id="vocal" type="range" min="0" max="100" value="100">
+<label>Tempo BPM</label>
+<input id="bpm" type="number" value="110" min="40" max="220">
 </div>
 
-<footer>FLOW AI AUDIO • Create Music Your Way 🎶</footer>
+<div class="card">
+<h2>✨ AI Music Composer</h2>
+<label>Music Instructions</label>
+<textarea id="prompt">Create powerful, energetic and melodious Indian devotional music with grand shankhnaad, shehnai, harmonium, sitar, flute, dhol, dholak, nagada, tabla and manjira. Keep vocals crystal clear, loud and in the foreground. Add rich bass, traditional folk rhythm and beautiful cinematic orchestration. Do not change the original lyrics.</textarea>
+<button class="full" onclick="generatePrompt()">Generate Music Prompt</button>
+<button class="full" onclick="copyPrompt()">Copy Music Prompt</button>
+<p id="result"><small>आपकी चुनी हुई सेटिंग के अनुसार म्यूजिक प्रॉम्प्ट बनेगा।</small></p>
+</div>
 
+<div class="card">
+<h2>🎧 Audio Preview & Download</h2>
+<audio id="preview" controls></audio>
+<button class="full" onclick="downloadAudio()">⬇ Download Audio</button>
+<p><small>नोट: वास्तविक AI Singing और Music Generation के लिए AI Backend/API जोड़ना बाकी है।</small></p>
+</div>
+</main>
 <script>
-let recorder, chunks=[];
-const tempo=document.getElementById('tempo');
-tempo.oninput=()=>document.getElementById('tempoValue').textContent=tempo.value+' BPM';
-
-document.querySelectorAll('.chip').forEach(chip=>{
-chip.onclick=()=>chip.classList.toggle('active');
+const instruments=["Sitar","Guitar","Piano","Flute","Shankhnaad","Shehnai","Dhol","Dholak","Nagada","Tabla","Manjira","Khanjari","Harmonium","Tanpura","Violin","Hand Claps"];
+const box=document.getElementById("instruments");
+instruments.forEach(n=>{
+let d=document.createElement("div");
+d.className="item";
+d.innerHTML='<label><input type="checkbox" checked value="'+n+'"> '+n+'</label>';
+box.appendChild(d);
 });
-
-document.getElementById('audioFile').onchange=e=>{
-const file=e.target.files[0];
-if(file){
-const url=URL.createObjectURL(file);
-const player=document.getElementById('preview');
-player.src=url;
-player.style.display='block';
+let audioURL=null,recorder=null,chunks=[];
+const audio=document.getElementById("audio");
+const preview=document.getElementById("preview");
+function setAudio(blob){
+if(audioURL)URL.revokeObjectURL(audioURL);
+audioURL=URL.createObjectURL(blob);
+audio.src=audioURL;
+preview.src=audioURL;
 }
+document.getElementById("upload").onchange=e=>{
+if(e.target.files[0])setAudio(e.target.files[0]);
 };
-
-async function startRecording(){
+document.getElementById("record").onclick=async()=>{
 try{
+if(recorder&&recorder.state==="recording"){recorder.stop();return;}
 const stream=await navigator.mediaDevices.getUserMedia({audio:true});
 chunks=[];
 recorder=new MediaRecorder(stream);
 recorder.ondataavailable=e=>chunks.push(e.data);
 recorder.onstop=()=>{
-const blob=new Blob(chunks,{type:'audio/webm'});
-const url=URL.createObjectURL(blob);
-const player=document.getElementById('preview');
-player.src=url;
-player.style.display='block';
+setAudio(new Blob(chunks,{type:recorder.mimeType}));
 stream.getTracks().forEach(t=>t.stop());
+document.getElementById("status").textContent="Recording ready!";
+document.getElementById("record").textContent="🎙 Start Recording";
 };
 recorder.start();
-document.getElementById('recordStatus').textContent='Recording...';
-}catch(e){
-document.getElementById('recordStatus').textContent='Microphone permission needed.';
+document.getElementById("status").textContent="Recording...";
+document.getElementById("record").textContent="⏹ Stop Recording";
+}catch(e){alert("Please allow microphone permission.");}
+};
+function generatePrompt(){
+let selected=[...document.querySelectorAll("#instruments input:checked")].map(x=>x.value);
+let p="Bhajan: "+document.getElementById("name").value+
+"\nLyrics: "+document.getElementById("lyrics").value+
+"\nStyle: "+document.getElementById("style").value+
+"\nVoice: "+document.getElementById("voice").value+
+"\nInstruments: "+selected.join(", ")+
+"\nMusic Volume: "+document.getElementById("music").value+"%"+
+"\nVocal Volume: "+document.getElementById("vocal").value+"%"+
+"\nTempo: "+document.getElementById("bpm").value+" BPM"+
+"\nInstructions: "+document.getElementById("prompt").value;
+document.getElementById("result").textContent=p;
+window.musicPrompt=p;
 }
+function copyPrompt(){
+if(!window.musicPrompt)generatePrompt();
+if(navigator.clipboard)navigator.clipboard.writeText(window.musicPrompt).then(()=>alert("Prompt copied!")).catch(()=>alert(window.musicPrompt));
+else alert(window.musicPrompt);
 }
-function stopRecording(){
-if(recorder && recorder.state==='recording'){
-recorder.stop();
-document.getElementById('recordStatus').textContent='Recording saved for preview.';
-}
-}
-function generate(){
-document.getElementById('status').textContent=
-'Your settings are ready. AI music generation needs a music AI service and secure backend connection. We will connect that next.';
+function downloadAudio(){
+if(!audioURL){alert("पहले Audio Upload या Record करें।");return;}
+let a=document.createElement("a");
+a.href=audioURL;
+a.download="Bhakti-Bhajan.webm";
+a.click();
 }
 </script>
 </body>
