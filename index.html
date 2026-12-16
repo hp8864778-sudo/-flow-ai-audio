@@ -1,1 +1,159 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flow AI Audio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10101b;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:18px 0}
+.logo{font-size:30px;font-weight:bold;color:#bd8cff}
+p{color:#bcbccc;line-height:1.5}
+.card{background:#1e1e30;padding:18px;border-radius:16px;margin:16px 0}
+h2{font-size:19px;margin-top:0}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#11111d;border:1px solid #45455d;border-radius:10px;color:white}
+textarea{min-height:90px}
+button{background:#a66bff;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;margin:5px;cursor:pointer}
+button.secondary{background:#34344b}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#33334a;border:1px solid #555570;border-radius:20px;padding:9px 12px;cursor:pointer}
+.chip.active{background:#7d43c5;border-color:#bd8cff}
+.full{width:100%;margin:8px 0}
+#status{color:#c99cff}
+footer{text-align:center;color:#888;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎵 FLOW AI AUDIO</div>
+<p>Your AI Music Creation Studio</p>
+</header>
+
+<div class="card">
+<h2>🎤 Create Your Music</h2>
+<p>Choose how you want to create your song.</p>
+<select id="mode">
+<option>Use My Own Voice</option>
+<option>AI Male Singing</option>
+<option>AI Female Singing</option>
+</select>
+<textarea id="lyrics" placeholder="Write your song lyrics here..."></textarea>
+</div>
+
+<div class="card">
+<h2>🎧 Upload Your Voice</h2>
+<input type="file" id="audioFile" accept="audio/*">
+<button class="full" onclick="startRecording()">🎙 Start Recording</button>
+<button class="secondary full" onclick="stopRecording()">Stop Recording</button>
+<p id="recordStatus">Recording not started</p>
+<audio id="preview" controls style="width:100%;display:none"></audio>
+</div>
+
+<div class="card">
+<h2>🎼 Music Style</h2>
+<select id="style">
+<option>Garba</option>
+<option>Gujarati Folk</option>
+<option>Devotional</option>
+<option>Indian Traditional</option>
+<option>Folk Fusion</option>
+<option>Cinematic</option>
+</select>
+</div>
+
+<div class="card">
+<h2>🥁 Select Instruments</h2>
+<div class="chips" id="instruments">
+<span class="chip active">Dhol</span>
+<span class="chip">Dholak</span>
+<span class="chip">Tabla</span>
+<span class="chip">Nagada</span>
+<span class="chip">Manjira</span>
+<span class="chip">Sitar</span>
+<span class="chip">Flute</span>
+<span class="chip">Piano</span>
+<span class="chip">Harmonium</span>
+<span class="chip">Shehnai</span>
+<span class="chip">Guitar</span>
+<span class="chip">Shankhnaad</span>
+</div>
+</div>
+
+<div class="card">
+<h2>🎚 Music Settings</h2>
+<label>Tempo / BPM</label>
+<input type="range" id="tempo" min="60" max="180" value="120">
+<p id="tempoValue">120 BPM</p>
+<label>Music Energy</label>
+<select id="energy">
+<option>Powerful</option>
+<option>Melodious</option>
+<option>Traditional</option>
+<option>Peaceful</option>
+</select>
+</div>
+
+<div class="card">
+<h2>✨ AI Music Generator</h2>
+<p>AI should match your voice melody, pitch, scale and rhythm with the instruments for a natural combined sound.</p>
+<button class="full" onclick="generate()">✨ Generate My Music</button>
+<p id="status">Ready to create your song.</p>
+</div>
+
+<footer>FLOW AI AUDIO • Create Music Your Way 🎶</footer>
+
+<script>
+let recorder, chunks=[];
+const tempo=document.getElementById('tempo');
+tempo.oninput=()=>document.getElementById('tempoValue').textContent=tempo.value+' BPM';
+
+document.querySelectorAll('.chip').forEach(chip=>{
+chip.onclick=()=>chip.classList.toggle('active');
+});
+
+document.getElementById('audioFile').onchange=e=>{
+const file=e.target.files[0];
+if(file){
+const url=URL.createObjectURL(file);
+const player=document.getElementById('preview');
+player.src=url;
+player.style.display='block';
+}
+};
+
+async function startRecording(){
+try{
+const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+chunks=[];
+recorder=new MediaRecorder(stream);
+recorder.ondataavailable=e=>chunks.push(e.data);
+recorder.onstop=()=>{
+const blob=new Blob(chunks,{type:'audio/webm'});
+const url=URL.createObjectURL(blob);
+const player=document.getElementById('preview');
+player.src=url;
+player.style.display='block';
+stream.getTracks().forEach(t=>t.stop());
+};
+recorder.start();
+document.getElementById('recordStatus').textContent='Recording...';
+}catch(e){
+document.getElementById('recordStatus').textContent='Microphone permission needed.';
+}
+}
+function stopRecording(){
+if(recorder && recorder.state==='recording'){
+recorder.stop();
+document.getElementById('recordStatus').textContent='Recording saved for preview.';
+}
+}
+function generate(){
+document.getElementById('status').textContent=
+'Your settings are ready. AI music generation needs a music AI service and secure backend connection. We will connect that next.';
+}
+</script>
+</body>
+</html>
